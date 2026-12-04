@@ -54,13 +54,14 @@ window.WD_AVAILABILITY = {
 
   slotStepMinutes: 30, // after a block's first start, times fall on the hour and half hour
   leadTimeHours: 12, // nothing sooner than this from now
-  weeksAhead: 4,
+  weeksAhead: 5, // keep under 6: the calendar bridge only reads six weeks of events
 
   // Days nobody can book, first and last included: breaks, holidays, trips home. The site shows
   // them as "Fully booked". `label` is only a note for you; customers never see it.
   // Add a line for each stretch. Old ones can stay; they do no harm once they've passed.
   closed: [
     { from: '2026-11-19', to: '2026-11-27', label: 'Thanksgiving break' },
+    { from: '2026-12-15', to: '2027-01-09', label: 'Christmas break' },
   ],
 
   crew: {
