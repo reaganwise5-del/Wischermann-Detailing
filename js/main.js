@@ -686,7 +686,9 @@
         const sched = (days.find((d) => sameDay(d.date, chosenSlot.day)) || {}).sched || scheduleFor(chosenSlot.day, plan);
         chosenSlot = sched.open.find((slot) => slot.key === chosenSlot.key) || null;
       }
-      if (chosenSlot) activeDay = chosenSlot.day;
+      // Only fall back to the picked slot's day when no day is chosen (after the week arrows).
+      // Forcing it every time kept people from looking at other days once a time was picked.
+      if (chosenSlot && !activeDay) activeDay = chosenSlot.day;
 
       // Land on a day that has something on it rather than an empty one.
       let current = days.find((d) => sameDay(d.date, activeDay));
