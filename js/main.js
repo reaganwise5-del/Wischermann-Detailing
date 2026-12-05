@@ -561,8 +561,12 @@
 
       const blocks = CREW_IDS.flatMap((id) => blocksFor(id, day));
       if (blocks.length) {
-        const dayFrom = Math.min(...blocks.map((b) => toMinutes(b.start)));
         const dayTo = Math.max(...blocks.map((b) => toMinutes(b.end)));
+        // Time that's already gone or too soon to book isn't listed at all, rather than shown as
+        // "Unavailable" (which reads as if someone blocked it).
+        const soonest = Date.now() + schedule.leadTimeHours * 3600000;
+        let dayFrom = Math.min(...blocks.map((b) => toMinutes(b.start)));
+        while (dayFrom < dayTo && atLocal(day, dayFrom) < soonest) dayFrom += CELL;
         const busy = allBusy();
         const kindAt = (from) => {
           const to = from + CELL;
@@ -582,6 +586,8 @@
       }
 
       rows.sort((a, b) => a.from - b.from);
+      // After the last job that fits, the day is simply over (latest starts, sunset): no row for it.
+      while (rows.length && rows[rows.length - 1].kind === 'off') rows.pop();
       return { open, rows, closed: null };
     };
 

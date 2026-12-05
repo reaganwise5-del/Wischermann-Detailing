@@ -55,7 +55,7 @@ window.WD_AVAILABILITY = {
   calendarJobMinutes: { full: 210, interior: 150, exterior: 150 },
 
   slotStepMinutes: 30, // after a block's first start, times fall on the hour and half hour
-  leadTimeHours: 12, // nothing sooner than this from now
+  leadTimeHours: 6, // nothing sooner than this from now (6 lets an 8 AM job be booked overnight)
   weeksAhead: 5, // keep under 6: the calendar bridge only reads six weeks of events
 
   // Days nobody can book, first and last included: breaks, holidays, trips home. The site shows
