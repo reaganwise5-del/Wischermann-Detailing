@@ -279,6 +279,17 @@
       .map((c) => ({ from: c && c.from, to: c && (c.to || c.from) }))
       .filter((c) => isDateKey(c.from) && isDateKey(c.to) && c.from <= c.to);
     const closedOn = (day) => closures.find((c) => day.key >= c.from && day.key <= c.to) || null;
+
+    // A detailer's free blocks on one day: their `week`, or the newest of their dated `changes`
+    // that has started by then (a new semester, the clocks changing).
+    const blocksFor = (crewId, day) => {
+      const crew = schedule.crew[crewId];
+      const change = (crew.changes || [])
+        .filter((c) => c && isDateKey(c.from) && c.week && c.from <= day.key)
+        .sort((a, b) => (a.from < b.from ? -1 : 1))
+        .pop();
+      return ((change ? change.week : crew.week) || {})[DAY_KEYS[day.wd]] || [];
+    };
     const dayFromKey = (key) => {
       const [y, m, d] = key.split('-').map(Number);
       return dayOf(y, m, d);
@@ -479,7 +490,7 @@
       const byMinute = new Map();
 
       CREW_IDS.forEach((crewId) => {
-        (schedule.crew[crewId].week[DAY_KEYS[day.wd]] || []).forEach((block) => {
+        blocksFor(crewId, day).forEach((block) => {
           if (plan.job && block.allowed && !block.allowed.includes(plan.job)) return;
           const latest = plan.job && block.latest && block.latest[plan.job] ? toMinutes(block.latest[plan.job]) : null;
           // Taylor's latest starts already allow for daylight on the job itself. A daylight add-on he
@@ -548,7 +559,7 @@
       });
       const rows = open.map((slot) => ({ kind: 'open', from: slot.minute, to: slot.until, slot }));
 
-      const blocks = CREW_IDS.flatMap((id) => schedule.crew[id].week[DAY_KEYS[day.wd]] || []);
+      const blocks = CREW_IDS.flatMap((id) => blocksFor(id, day));
       if (blocks.length) {
         const dayFrom = Math.min(...blocks.map((b) => toMinutes(b.start)));
         const dayTo = Math.max(...blocks.map((b) => toMinutes(b.end)));

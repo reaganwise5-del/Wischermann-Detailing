@@ -6,7 +6,10 @@
      latest        the latest start per job type. Taylor set his own, and they already allow for
                    sunset on that job type, so they win over the computed daylight check.
 
-   Source: Chase's written availability and Taylor's schedule grid, both Oct 25 2026. */
+   A detailer can also have `changes`: whole new weeks that start on a date (a new semester).
+
+   Source: Chase's written availability and Taylor's schedule grid, both Oct 25 2026; Taylor's
+   spring grid, Dec 5 2026. */
 window.WD_AVAILABILITY = {
   timeZone: 'America/New_York',
   location: { lat: 37.4138, lng: -79.1422 }, // Lynchburg, for sunset
@@ -86,6 +89,37 @@ window.WD_AVAILABILITY = {
         sat: [{ start: '06:15', end: '18:45', latest: { full: '16:00', interior: '17:00' } }],
         sun: [{ start: '13:00', end: '18:45', latest: { full: '17:00', interior: '17:00' } }],
       },
+      // Newer grids, each used from its `from` day on. `week` above stays for the days before them.
+      // Spring 2027 (Taylor's grid sent Dec 5 2026): no jobs before 8, class until noon on
+      // Tuesday and Thursday, church until 1 on Sunday. Latest start 3:30 for interior and 2:30
+      // for a full detail; exterior goes by sunset. Done by 6 so a normal job still fits at 3:30.
+      changes: [
+        {
+          from: '2027-01-10',
+          week: {
+            mon: [{ start: '08:00', end: '18:00', latest: { full: '14:30', interior: '15:30' } }],
+            tue: [{ start: '12:00', end: '18:00', latest: { full: '14:30', interior: '15:30' } }],
+            wed: [{ start: '08:00', end: '18:00', latest: { full: '14:30', interior: '15:30' } }],
+            thu: [{ start: '12:00', end: '18:00', latest: { full: '14:30', interior: '15:30' } }],
+            fri: [{ start: '08:00', end: '18:00', latest: { full: '14:30', interior: '15:30' } }],
+            sat: [{ start: '08:00', end: '18:00', latest: { full: '14:30', interior: '15:30' } }],
+            sun: [{ start: '13:00', end: '18:00', latest: { full: '14:30', interior: '15:30' } }],
+          },
+        },
+        {
+          // Clocks go forward March 14: Taylor said to move the afternoon an hour later.
+          from: '2027-03-14',
+          week: {
+            mon: [{ start: '08:00', end: '19:00', latest: { full: '15:30', interior: '16:30' } }],
+            tue: [{ start: '12:00', end: '19:00', latest: { full: '15:30', interior: '16:30' } }],
+            wed: [{ start: '08:00', end: '19:00', latest: { full: '15:30', interior: '16:30' } }],
+            thu: [{ start: '12:00', end: '19:00', latest: { full: '15:30', interior: '16:30' } }],
+            fri: [{ start: '08:00', end: '19:00', latest: { full: '15:30', interior: '16:30' } }],
+            sat: [{ start: '08:00', end: '19:00', latest: { full: '15:30', interior: '16:30' } }],
+            sun: [{ start: '13:00', end: '19:00', latest: { full: '15:30', interior: '16:30' } }],
+          },
+        },
+      ],
     },
     chase: {
       name: 'Chase',
