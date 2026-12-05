@@ -8,8 +8,7 @@
 
    A detailer can also have `changes`: whole new weeks that start on a date (a new semester).
 
-   Source: Chase's written availability and Taylor's schedule grid, both Oct 25 2026; Taylor's
-   spring grid, Dec 5 2026. */
+   Source: Chase's written availability, Oct 25 2026; Taylor's schedule grid, Dec 5 2026. */
 window.WD_AVAILABILITY = {
   timeZone: 'America/New_York',
   location: { lat: 37.4138, lng: -79.1422 }, // Lynchburg, for sunset
@@ -70,42 +69,20 @@ window.WD_AVAILABILITY = {
   crew: {
     taylor: {
       name: 'Taylor',
-      // Hard cutoff 18:45. No full details on Tuesday or Thursday — both windows are too short.
+      // Taylor's grid sent Dec 5 2026, in use now: no jobs before 8, class until noon on Tuesday
+      // and Thursday, church until 1 on Sunday. Latest start 3:30 for interior and 2:30 for a full
+      // detail; exterior goes by sunset. Done by 6 so a normal job still fits at 3:30.
       week: {
-        mon: [
-          { start: '06:15', end: '10:00', latest: { full: '06:30', interior: '08:00' } },
-          { start: '16:00', end: '18:45', allowed: ['interior'] },
-        ],
-        tue: [
-          { start: '07:00', end: '09:15', allowed: ['interior'] },
-          { start: '11:45', end: '13:45', allowed: ['interior'] },
-        ],
-        wed: [{ start: '06:15', end: '18:45', latest: { full: '16:00', interior: '17:00' } }],
-        thu: [
-          { start: '07:00', end: '09:15', allowed: ['interior'] },
-          { start: '11:45', end: '13:45', allowed: ['interior'] },
-        ],
-        fri: [{ start: '07:00', end: '15:30', latest: { full: '10:00', interior: '11:30' } }],
-        sat: [{ start: '06:15', end: '18:45', latest: { full: '16:00', interior: '17:00' } }],
-        sun: [{ start: '13:00', end: '18:45', latest: { full: '17:00', interior: '17:00' } }],
+        mon: [{ start: '08:00', end: '18:00', latest: { full: '14:30', interior: '15:30' } }],
+        tue: [{ start: '12:00', end: '18:00', latest: { full: '14:30', interior: '15:30' } }],
+        wed: [{ start: '08:00', end: '18:00', latest: { full: '14:30', interior: '15:30' } }],
+        thu: [{ start: '12:00', end: '18:00', latest: { full: '14:30', interior: '15:30' } }],
+        fri: [{ start: '08:00', end: '18:00', latest: { full: '14:30', interior: '15:30' } }],
+        sat: [{ start: '08:00', end: '18:00', latest: { full: '14:30', interior: '15:30' } }],
+        sun: [{ start: '13:00', end: '18:00', latest: { full: '14:30', interior: '15:30' } }],
       },
-      // Newer grids, each used from its `from` day on. `week` above stays for the days before them.
-      // Spring 2027 (Taylor's grid sent Dec 5 2026): no jobs before 8, class until noon on
-      // Tuesday and Thursday, church until 1 on Sunday. Latest start 3:30 for interior and 2:30
-      // for a full detail; exterior goes by sunset. Done by 6 so a normal job still fits at 3:30.
+      // Newer weeks, each used from its `from` day on.
       changes: [
-        {
-          from: '2027-01-10',
-          week: {
-            mon: [{ start: '08:00', end: '18:00', latest: { full: '14:30', interior: '15:30' } }],
-            tue: [{ start: '12:00', end: '18:00', latest: { full: '14:30', interior: '15:30' } }],
-            wed: [{ start: '08:00', end: '18:00', latest: { full: '14:30', interior: '15:30' } }],
-            thu: [{ start: '12:00', end: '18:00', latest: { full: '14:30', interior: '15:30' } }],
-            fri: [{ start: '08:00', end: '18:00', latest: { full: '14:30', interior: '15:30' } }],
-            sat: [{ start: '08:00', end: '18:00', latest: { full: '14:30', interior: '15:30' } }],
-            sun: [{ start: '13:00', end: '18:00', latest: { full: '14:30', interior: '15:30' } }],
-          },
-        },
         {
           // Clocks go forward March 14: Taylor said to move the afternoon an hour later.
           from: '2027-03-14',
